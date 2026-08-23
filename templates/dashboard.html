@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De-Obfuscation & Intent Analysis Engine</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-slate-900 border-bottom border-slate-800 py-3">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand d-flex align-items-center fw-bold fs-4 text-emerald-400">
+                <i class="fa-solid fa-shield-halved me-2"></i>
+                Antigravity WAF <span class="fs-6 text-slate-400 fw-normal ms-2">| De-Obfuscation & AST Engine</span>
+            </span>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-slate-400 me-3 small"><i class="fa-solid fa-circle text-emerald-500 blink me-1"></i> Live Inspection Active</span>
+                <a href="/api/report" class="btn btn-outline-emerald btn-sm" target="_blank">
+                    <i class="fa-solid fa-file-pdf me-1"></i> Download PDF Report
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid px-4 py-4">
+        <!-- Stats Row -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card bg-slate-900 border-slate-800 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-slate-400 mb-1 small fw-semibold uppercase tracking-wider">Total Requests</h6>
+                                <h2 class="mb-0 fw-bold" id="stat-total">0</h2>
+                            </div>
+                            <div class="stat-icon bg-blue-500-light text-blue-400">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card bg-slate-900 border-slate-800 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-slate-400 mb-1 small fw-semibold uppercase tracking-wider">Attacks Blocked</h6>
+                                <h2 class="mb-0 fw-bold text-rose-500" id="stat-blocked">0</h2>
+                            </div>
+                            <div class="stat-icon bg-rose-500-light text-rose-400">
+                                <i class="fa-solid fa-ban"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card bg-slate-900 border-slate-800 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-slate-400 mb-1 small fw-semibold uppercase tracking-wider">Critical Threats</h6>
+                                <h2 class="mb-0 fw-bold text-amber-500" id="stat-critical">0</h2>
+                            </div>
+                            <div class="stat-icon bg-amber-500-light text-amber-400">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card bg-slate-900 border-slate-800 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-slate-400 mb-1 small fw-semibold uppercase tracking-wider">Safe Requests</h6>
+                                <h2 class="mb-0 fw-bold text-emerald-500" id="stat-allowed">0</h2>
+                            </div>
+                            <div class="stat-icon bg-emerald-500-light text-emerald-400">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Interactive Tester -->
+        <div class="row g-4 mb-4">
+            <!-- Charts Column -->
+            <div class="col-lg-4 d-flex flex-column g-4">
+                <div class="card flex-fill bg-slate-900 border-slate-800 text-white mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3"><i class="fa-solid fa-chart-pie me-2 text-indigo-400"></i>Risk Level Distribution</h5>
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="card flex-fill bg-slate-900 border-slate-800 text-white">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3"><i class="fa-solid fa-chart-bar me-2 text-violet-400"></i>Attack Vectors</h5>
+                        <div class="chart-container">
+                            <canvas id="attackChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payload Tester Column -->
+            <div class="col-lg-8">
+                <div class="card bg-slate-900 border-slate-800 text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3 text-emerald-400">
+                            <i class="fa-solid fa-flask-vial me-2"></i>Interactive De-Obfuscation & AST Tester
+                        </h5>
+                        <p class="text-slate-400 small mb-4">
+                            Input any obfuscated injection query (e.g. Base64, Hex, URL double encoded, comments mixed) to test recursive de-obfuscation and structural AST parsing in real time.
+                        </p>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-slate-300 small fw-bold">Test Payload Input</label>
+                            <textarea id="tester-input" class="form-control bg-slate-950 border-slate-800 text-slate-200 code-font" rows="3" placeholder="Enter obfuscated query (e.g., JTVDJTI3JTIwT1IlMjAxJTNEMQ==)"></textarea>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-4">
+                            <div>
+                                <button type="button" class="btn btn-outline-slate btn-sm me-2" onclick="setPreset('sqli')">SQLi Example</button>
+                                <button type="button" class="btn btn-outline-slate btn-sm me-2" onclick="setPreset('xss')">XSS Example</button>
+                                <button type="button" class="btn btn-outline-slate btn-sm" onclick="setPreset('cmd')">Cmd Injection</button>
+                            </div>
+                            <button type="button" id="btn-test" class="btn btn-emerald px-4">
+                                <i class="fa-solid fa-play me-1"></i> Analyze Payload
+                            </button>
+                        </div>
+
+                        <!-- Analysis Output -->
+                        <div id="tester-results" class="d-none border-top border-slate-800 pt-4">
+                            <div class="row g-3">
+                                <!-- Scoring summary -->
+                                <div class="col-md-4">
+                                    <div class="card bg-slate-950 border-slate-800 text-center py-4 px-2">
+                                        <h6 class="text-slate-400 small fw-semibold">Risk Score</h6>
+                                        <h1 class="display-4 fw-black my-2" id="res-score">0</h1>
+                                        <div class="mb-2"><span class="badge" id="res-level">LOW</span></div>
+                                        <span class="badge bg-slate-900 border border-slate-800 text-slate-300 px-3 py-2 mt-2" id="res-type">SQL Injection</span>
+                                        <h6 class="text-slate-400 small fw-semibold mt-4">Action Taken</h6>
+                                        <h5 class="fw-bold" id="res-action">ALLOWED</h5>
+                                    </div>
+                                </div>
+                                <!-- Process log and findings -->
+                                <div class="col-md-8">
+                                    <div class="mb-3">
+                                        <h6 class="text-slate-300 small fw-bold"><i class="fa-solid fa-broom text-emerald-400 me-2"></i>De-Obfuscated Result</h6>
+                                        <div class="bg-slate-950 border border-slate-800 text-slate-100 px-3 py-2 rounded code-font" id="res-cleaned"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6 class="text-slate-300 small fw-bold"><i class="fa-solid fa-list-ol text-blue-400 me-2"></i>De-Obfuscation Steps</h6>
+                                        <div class="accordion accordion-flush border border-slate-800 rounded bg-slate-950" id="stepsAccordion">
+                                            <!-- Dynamic steps load here -->
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-slate-300 small fw-bold"><i class="fa-solid fa-bug text-rose-400 me-2"></i>AST Intent Detections</h6>
+                                        <ul class="list-group list-group-flush rounded border border-slate-800" id="res-findings">
+                                            <!-- Dynamic findings list -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logging Table Section -->
+        <div class="card bg-slate-900 border-slate-800 text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="card-title fw-bold mb-0"><i class="fa-solid fa-list-check me-2 text-indigo-400"></i>Live Request Inspection Log</h5>
+                    <button class="btn btn-slate-800 text-slate-300 btn-sm" onclick="fetchLogs()">
+                        <i class="fa-solid fa-rotate me-1"></i> Refresh Logs
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-slate bg-transparent text-white border-slate-800 align-middle">
+                        <thead>
+                            <tr class="text-slate-400 border-bottom border-slate-800">
+                                <th scope="col" style="width: 10%">Timestamp</th>
+                                <th scope="col" style="width: 10%">Source IP</th>
+                                <th scope="col" style="width: 25%">Original Payload</th>
+                                <th scope="col" style="width: 25%">Decoded Payload</th>
+                                <th scope="col" style="width: 10%">Attack Type</th>
+                                <th scope="col" style="width: 10%">Risk Tier</th>
+                                <th scope="col" style="width: 10%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-tbody">
+                            <!-- Dynamic logs -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

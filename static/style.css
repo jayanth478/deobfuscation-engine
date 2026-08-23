@@ -1,0 +1,171 @@
+body {
+    background-color: #020617; /* bg-slate-950 */
+    color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+}
+
+.code-font {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+}
+
+/* Custom Slate Colors */
+.bg-slate-900 {
+    background-color: #0f172a !important;
+}
+.bg-slate-950 {
+    background-color: #020617 !important;
+}
+.border-slate-800 {
+    border-color: #1e293b !important;
+}
+.border-slate-700 {
+    border-color: #334155 !important;
+}
+.text-slate-400 {
+    color: #94a3b8 !important;
+}
+.text-slate-300 {
+    color: #cbd5e1 !important;
+}
+.text-slate-200 {
+    color: #e2e8f0 !important;
+}
+.text-slate-100 {
+    color: #f1f5f9 !important;
+}
+
+/* Emerald Accent Colors */
+.text-emerald-400 {
+    color: #34d399 !important;
+}
+.text-emerald-500 {
+    color: #10b981 !important;
+}
+.btn-emerald {
+    background-color: #10b981;
+    color: #020617;
+    font-weight: 600;
+    border: none;
+}
+.btn-emerald:hover {
+    background-color: #059669;
+    color: #ffffff;
+}
+.btn-outline-emerald {
+    border-color: #34d399;
+    color: #34d399;
+    background: transparent;
+}
+.btn-outline-emerald:hover {
+    background-color: #34d399;
+    color: #020617;
+}
+
+/* Other text colors */
+.text-rose-500 { color: #f43f5e !important; }
+.text-amber-500 { color: #f59e0b !important; }
+.text-blue-400 { color: #60a5fa !important; }
+.text-violet-400 { color: #a78bfa !important; }
+.text-indigo-400 { color: #818cf8 !important; }
+
+/* Stat Cards & Icons */
+.stat-card {
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    transition: transform 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+.stat-icon {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    font-size: 1.5rem;
+}
+.bg-blue-500-light {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+}
+.bg-rose-500-light {
+    background-color: rgba(244, 63, 94, 0.15) !important;
+}
+.bg-amber-500-light {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+}
+.bg-emerald-500-light {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+/* Buttons */
+.btn-outline-slate {
+    border-color: #334155;
+    color: #cbd5e1;
+}
+.btn-outline-slate:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+/* Blink Animation */
+.blink {
+    animation: blinker 1.5s linear infinite;
+}
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Charts */
+.chart-container {
+    position: relative;
+    height: 180px;
+    width: 100%;
+}
+
+/* Accordion & Lists */
+.accordion-item {
+    background-color: #020617 !important;
+    color: #cbd5e1 !important;
+    border-color: #1e293b !important;
+}
+.accordion-button {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #1e293b !important;
+}
+.accordion-button:not(.collapsed) {
+    background-color: #1e293b !important;
+    color: #34d399 !important;
+    box-shadow: none;
+}
+.accordion-button::after {
+    filter: invert(1);
+}
+
+.list-group-item {
+    background-color: #020617 !important;
+    color: #cbd5e1 !important;
+    border-color: #1e293b !important;
+}
+
+/* Tables */
+.table-slate {
+    color: #e2e8f0;
+}
+.table-slate th {
+    border-color: #1e293b;
+    font-weight: 600;
+}
+.table-slate td {
+    border-color: #1e293b;
+}
+
+/* Utilities */
+.uppercase { text-transform: uppercase; }
+.tracking-wider { letter-spacing: 0.05em; }
+.fw-black { font-weight: 900; }
