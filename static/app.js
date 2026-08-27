@@ -112,6 +112,12 @@ function setPreset(type) {
     } else if (type === 'cmd') {
         // Base64 encoding of "; cat /etc/passwd"
         input.value = "OyBjYXQgL2V0Yy9wYXNzd2Q=";
+    } else if (type === 'pipe') {
+        // Base64 encoding of "id | uname -a"
+        input.value = "aWQgfCB1bmFtZSAtYQ==";
+    } else if (type === 'powershell') {
+        // Base64 encoding of "powershell -Command Get-Process"
+        input.value = "cG93ZXJzaGVsbCAtQ29tbWFuZCBHZXQtUHJvY2Vzcw==";
     }
 }
 
