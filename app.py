@@ -41,7 +41,7 @@ def analyze():
     )
     
     return jsonify({
-        'status': 'success',
+        'status': 'Success',
         'data': result
     })
 
